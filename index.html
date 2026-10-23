@@ -297,142 +297,152 @@ body{background:var(--bg);color:var(--cream);font-family:var(--fb);direction:rtl
 
 <script>
 // ══════════════════════════════════════════════════════════════════
-//  REAL DATA — Week Oct 19-23, 2026 (US Eastern Time)
+//  REAL DATA — Week Oct 26-30, 2026 (US Eastern Time)
 //  Sources: Forex Factory / Investing.com / Trading Economics
 //  impact: H=High  M=Medium  L=Low
 //  actual: null = not yet released   string = official released value
 // ══════════════════════════════════════════════════════════════════
 const EVS = [
 
-  // ── دوشنبه ۱۹ اکتوبر ─────────────────────────────────────
-  { d:'2026-10-19', t:'01:30', c:'CNY', i:'H',
-    en:'China GDP (Q/Q & Y/Y, Q3)',
-    fa:'تولید ناخالص داخلی چین — سه‌ماهه و سالانه (فصل سوم)',
-    prev:'0.7% / 4.7%', fore:'1.0% / 4.7%', actual:null },
+  // ── دوشنبه ۲۶ اکتوبر ─────────────────────────────────────
+  { d:'2026-10-26', t:'00:30', c:'JPY', i:'M',
+    en:'Japan Services PPI (Y/Y, Sep)',
+    fa:'شاخص قیمت تولیدکننده خدمات جاپان — سالانه (سپتامبر)',
+    prev:'2.7%', fore:'—', actual:null },
 
-  { d:'2026-10-19', t:'01:30', c:'CNY', i:'H',
-    en:'China Retail Sales (Y/Y, Sep)',
-    fa:'فروش خرده‌فروشی چین — سالانه (سپتامبر)',
-    prev:'2.1%', fore:'2.5%', actual:null },
+  { d:'2026-10-26', t:'05:00', c:'EUR', i:'M',
+    en:'Eurozone M3 Money Supply (Y/Y, Sep)',
+    fa:'عرضه پول M3 منطقه یورو — سالانه (سپتامبر)',
+    prev:'3.2%', fore:'—', actual:null },
 
-  { d:'2026-10-19', t:'01:30', c:'CNY', i:'H',
-    en:'China Industrial Production (Y/Y, Sep)',
-    fa:'تولیدات صنعتی چین — سالانه (سپتامبر)',
-    prev:'4.5%', fore:'4.6%', actual:null },
+  { d:'2026-10-26', t:'08:30', c:'USD', i:'M',
+    en:'Chicago Fed National Activity Index (Sep)',
+    fa:'شاخص فعالیت ملی فد شیکاگو (سپتامبر)',
+    prev:'-0.28', fore:'—', actual:null },
 
-  { d:'2026-10-19', t:'05:00', c:'EUR', i:'M',
-    en:'Eurozone CPI Final (Y/Y, Sep)',
-    fa:'شاخص قیمت مصرف‌کننده منطقه یورو — نهایی — سالانه (سپتامبر)',
-    prev:'2.2%', fore:'1.8%', actual:null },
+  { d:'2026-10-26', t:'10:00', c:'USD', i:'M',
+    en:'Dallas Fed Manufacturing Index (Oct)',
+    fa:'شاخص تولید فد دالاس (اکتوبر)',
+    prev:'—', fore:'—', actual:null },
 
-  // ── سه‌شنبه ۲۰ اکتوبر ────────────────────────────────────
-  { d:'2026-10-20', t:'02:00', c:'EUR', i:'M',
-    en:'Germany PPI (Y/Y, Sep)',
-    fa:'شاخص قیمت تولیدکننده آلمان — سالانه (سپتامبر)',
-    prev:'-0.8%', fore:'—', actual:null },
+  // ── سه‌شنبه ۲۷ اکتوبر ────────────────────────────────────
+  { d:'2026-10-27', t:'02:00', c:'EUR', i:'M',
+    en:'Germany GDP Flash (Q/Q, Q3)',
+    fa:'تولید ناخالص داخلی آلمان — اولیه — سه‌ماهه (فصل سوم)',
+    prev:'-0.1%', fore:'0.1%', actual:null },
 
-  { d:'2026-10-20', t:'04:30', c:'GBP', i:'H',
-    en:'UK Labour Market Report — Claimant Count Change & Unemployment Rate (Aug)',
-    fa:'گزارش بازار کار بریتانیا — تغییر درخواست بیمه بیکاری و نرخ بیکاری (آگست)',
-    prev:'+23.7K / 4.1%', fore:'+20.0K / 4.1%', actual:null },
+  { d:'2026-10-27', t:'02:00', c:'EUR', i:'H',
+    en:'Germany CPI Flash (Y/Y, Oct)',
+    fa:'شاخص قیمت مصرف‌کننده آلمان — اولیه — سالانه (اکتوبر)',
+    prev:'1.6%', fore:'2.0%', actual:null },
 
-  { d:'2026-10-20', t:'04:30', c:'GBP', i:'H',
-    en:'UK Average Earnings Index (3m/Y, Aug)',
-    fa:'شاخص میانگین دستمزد بریتانیا — سه‌ماهه سالانه (آگست)',
-    prev:'5.1%', fore:'4.9%', actual:null },
+  { d:'2026-10-27', t:'04:00', c:'EUR', i:'M',
+    en:'Eurozone Consumer Confidence Final (Oct)',
+    fa:'اعتماد مصرف‌کننده منطقه یورو — نهایی (اکتوبر)',
+    prev:'-12.5', fore:'-12.5', actual:null },
 
-  { d:'2026-10-20', t:'10:00', c:'USD', i:'M',
-    en:'Existing Home Sales (Sep)',
-    fa:'فروش خانه‌های موجود آمریکا (سپتامبر)',
-    prev:'3.86M', fore:'3.90M', actual:null },
+  { d:'2026-10-27', t:'09:00', c:'USD', i:'H',
+    en:'S&P/Case-Shiller Home Price Index (Y/Y, Aug)',
+    fa:'شاخص قیمت خانه کیس-شیلر — سالانه (آگست)',
+    prev:'2.1%', fore:'2.3%', actual:null },
 
-  // ── چهارشنبه ۲۱ اکتوبر ───────────────────────────────────
-  { d:'2026-10-21', t:'02:00', c:'GBP', i:'H',
-    en:'UK CPI (Y/Y, Sep)',
-    fa:'شاخص قیمت مصرف‌کننده بریتانیا — سالانه (سپتامبر)',
-    prev:'2.2%', fore:'1.9%', actual:null },
+  { d:'2026-10-27', t:'10:00', c:'USD', i:'H',
+    en:'CB Consumer Confidence (Oct)',
+    fa:'شاخص اعتماد مصرف‌کننده کانفرنس برد (اکتوبر)',
+    prev:'98.7', fore:'99.5', actual:null },
 
-  { d:'2026-10-21', t:'02:00', c:'GBP', i:'H',
-    en:'UK Core CPI (Y/Y, Sep)',
-    fa:'شاخص هسته‌ای قیمت مصرف‌کننده بریتانیا — سالانه (سپتامبر)',
-    prev:'3.6%', fore:'3.4%', actual:null },
+  { d:'2026-10-27', t:'10:00', c:'USD', i:'M',
+    en:'JOLTS Job Openings (Sep)',
+    fa:'آمار فرصت‌های شغلی JOLTS (سپتامبر)',
+    prev:'7.44M', fore:'7.50M', actual:null },
 
-  { d:'2026-10-21', t:'08:30', c:'CAD', i:'H',
-    en:'Canada CPI (Y/Y, Sep)',
-    fa:'شاخص قیمت مصرف‌کننده کانادا — سالانه (سپتامبر)',
-    prev:'2.0%', fore:'1.9%', actual:null },
+  // ── چهارشنبه ۲۸ اکتوبر ───────────────────────────────────
+  { d:'2026-10-28', t:'02:00', c:'EUR', i:'H',
+    en:'Eurozone GDP Flash (Q/Q & Y/Y, Q3)',
+    fa:'تولید ناخالص داخلی منطقه یورو — اولیه — سه‌ماهه و سالانه (فصل سوم)',
+    prev:'0.3% / 0.6%', fore:'0.2% / 0.8%', actual:null },
 
-  { d:'2026-10-21', t:'10:30', c:'USD', i:'M',
+  { d:'2026-10-28', t:'05:00', c:'EUR', i:'H',
+    en:'Eurozone CPI Flash (Y/Y, Oct) ← Key event today',
+    fa:'شاخص قیمت مصرف‌کننده منطقه یورو — اولیه — سالانه (اکتوبر) ← مهم‌ترین رویداد امروز',
+    prev:'1.7%', fore:'1.8%', actual:null },
+
+  { d:'2026-10-28', t:'05:00', c:'EUR', i:'H',
+    en:'Eurozone Core CPI Flash (Y/Y, Oct)',
+    fa:'شاخص هسته‌ای قیمت مصرف‌کننده منطقه یورو — اولیه — سالانه (اکتوبر)',
+    prev:'2.7%', fore:'2.6%', actual:null },
+
+  { d:'2026-10-28', t:'08:15', c:'USD', i:'H',
+    en:'ADP Non-Farm Employment Change (Oct)',
+    fa:'تغییر اشتغال غیرکشاورزی ADP (اکتوبر)',
+    prev:'+143K', fore:'+120K', actual:null },
+
+  { d:'2026-10-28', t:'08:30', c:'USD', i:'H',
+    en:'US GDP Advance (Q/Q, Q3) ← Key event today',
+    fa:'تولید ناخالص داخلی آمریکا — پیشرفته — سه‌ماهه (فصل سوم) ← مهم‌ترین رویداد امروز',
+    prev:'3.0%', fore:'2.8%', actual:null },
+
+  { d:'2026-10-28', t:'10:30', c:'USD', i:'M',
     en:'EIA Crude Oil Inventories (weekly)',
     fa:'ذخایر نفت خام EIA — هفتگی',
     prev:'—', fore:'—', actual:null },
 
-  // ── پنجشنبه ۲۲ اکتوبر ────────────────────────────────────
-  { d:'2026-10-22', t:'00:30', c:'JPY', i:'H',
-    en:'Japan National CPI (Y/Y, Sep)',
-    fa:'شاخص قیمت مصرف‌کننده ملی جاپان — سالانه (سپتامبر)',
-    prev:'3.0%', fore:'2.3%', actual:null },
+  // ── پنجشنبه ۲۹ اکتوبر ────────────────────────────────────
+  { d:'2026-10-29', t:'00:30', c:'AUD', i:'M',
+    en:'Australia Import & Export Price Index (Q3)',
+    fa:'شاخص قیمت واردات و صادرات استرالیا (فصل سوم)',
+    prev:'—', fore:'—', actual:null },
 
-  { d:'2026-10-22', t:'02:00', c:'EUR', i:'M',
-    en:'Germany Manufacturing PMI Flash (Oct)',
-    fa:'شاخص مدیران خرید تولید آلمان — اولیه (اکتوبر)',
-    prev:'40.6', fore:'41.0', actual:null },
+  { d:'2026-10-29', t:'00:30', c:'JPY', i:'H',
+    en:'BoJ Interest Rate Decision & Outlook Report',
+    fa:'تصمیم نرخ بهره بانک جاپان (BoJ) و گزارش چشم‌انداز',
+    prev:'0.25%', fore:'0.25%', actual:null },
 
-  { d:'2026-10-22', t:'02:00', c:'EUR', i:'M',
-    en:'Germany Services PMI Flash (Oct)',
-    fa:'شاخص مدیران خرید خدمات آلمان — اولیه (اکتوبر)',
-    prev:'50.6', fore:'50.8', actual:null },
+  { d:'2026-10-29', t:'03:30', c:'JPY', i:'H',
+    en:'BoJ Press Conference — Governor Ueda',
+    fa:'کنفرانس مطبوعاتی BoJ — رئیس اوئه‌دا',
+    prev:'—', fore:'—', actual:null },
 
-  { d:'2026-10-22', t:'04:00', c:'EUR', i:'H',
-    en:'Eurozone Manufacturing PMI Flash (Oct)',
-    fa:'شاخص مدیران خرید تولید منطقه یورو — اولیه (اکتوبر)',
-    prev:'45.0', fore:'45.5', actual:null },
-
-  { d:'2026-10-22', t:'04:00', c:'EUR', i:'H',
-    en:'Eurozone Services PMI Flash (Oct)',
-    fa:'شاخص مدیران خرید خدمات منطقه یورو — اولیه (اکتوبر)',
-    prev:'51.4', fore:'51.5', actual:null },
-
-  { d:'2026-10-22', t:'04:30', c:'GBP', i:'H',
-    en:'UK Manufacturing PMI Flash (Oct)',
-    fa:'شاخص مدیران خرید تولید بریتانیا — اولیه (اکتوبر)',
-    prev:'51.5', fore:'51.5', actual:null },
-
-  { d:'2026-10-22', t:'04:30', c:'GBP', i:'H',
-    en:'UK Services PMI Flash (Oct)',
-    fa:'شاخص مدیران خرید خدمات بریتانیا — اولیه (اکتوبر)',
-    prev:'52.4', fore:'52.5', actual:null },
-
-  { d:'2026-10-22', t:'08:30', c:'USD', i:'H',
+  { d:'2026-10-29', t:'08:30', c:'USD', i:'H',
     en:'Initial Jobless Claims (weekly)',
     fa:'درخواست‌های اولیه بیکاری آمریکا — هفتگی',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-10-22', t:'09:45', c:'USD', i:'H',
-    en:'US Manufacturing PMI Flash (Oct)',
-    fa:'شاخص مدیران خرید تولید آمریکا — اولیه (اکتوبر)',
-    prev:'47.3', fore:'47.5', actual:null },
+  { d:'2026-10-29', t:'08:30', c:'USD', i:'H',
+    en:'US PCE Price Index (M/M & Y/Y, Sep)',
+    fa:'شاخص قیمت مخارج مصرف شخصی آمریکا — ماهانه و سالانه (سپتامبر)',
+    prev:'0.1% / 2.2%', fore:'0.2% / 2.1%', actual:null },
 
-  { d:'2026-10-22', t:'09:45', c:'USD', i:'H',
-    en:'US Services PMI Flash (Oct) ← Key event today',
-    fa:'شاخص مدیران خرید خدمات آمریکا — اولیه (اکتوبر) ← مهم‌ترین رویداد امروز',
-    prev:'55.2', fore:'55.0', actual:null },
+  { d:'2026-10-29', t:'08:30', c:'USD', i:'H',
+    en:'US Core PCE Price Index (M/M & Y/Y, Sep) ← Fed's preferred gauge',
+    fa:'شاخص هسته‌ای PCE آمریکا — ماهانه و سالانه (سپتامبر) ← معیار ترجیحی فد',
+    prev:'0.1% / 2.7%', fore:'0.3% / 2.6%', actual:null },
 
-  // ── جمعه ۲۳ اکتوبر ──────────────────────────────────────
-  { d:'2026-10-23', t:'04:30', c:'GBP', i:'M',
-    en:'UK Retail Sales (M/M, Sep)',
-    fa:'فروش خرده‌فروشی بریتانیا — ماهانه (سپتامبر)',
-    prev:'1.0%', fore:'0.3%', actual:null },
+  // ── جمعه ۳۰ اکتوبر ──────────────────────────────────────
+  { d:'2026-10-30', t:'00:30', c:'JPY', i:'H',
+    en:'Japan Tokyo CPI (Y/Y, Oct)',
+    fa:'شاخص قیمت مصرف‌کننده توکیو — سالانه (اکتوبر)',
+    prev:'2.2%', fore:'1.8%', actual:null },
 
-  { d:'2026-10-23', t:'08:30', c:'CAD', i:'H',
-    en:'Canada Retail Sales (M/M, Aug)',
-    fa:'فروش خرده‌فروشی کانادا — ماهانه (آگست)',
-    prev:'0.9%', fore:'—', actual:null },
+  { d:'2026-10-30', t:'00:50', c:'JPY', i:'M',
+    en:'Japan Industrial Production Flash (M/M, Sep)',
+    fa:'تولیدات صنعتی جاپان — اولیه — ماهانه (سپتامبر)',
+    prev:'-3.3%', fore:'1.5%', actual:null },
 
-  { d:'2026-10-23', t:'10:00', c:'USD', i:'M',
-    en:'New Home Sales (Sep)',
-    fa:'فروش خانه‌های جدید آمریکا (سپتامبر)',
-    prev:'716K', fore:'720K', actual:null },
+  { d:'2026-10-30', t:'04:30', c:'GBP', i:'H',
+    en:'UK GDP (Q/Q, Q3 Preliminary)',
+    fa:'تولید ناخالص داخلی بریتانیا — سه‌ماهه — اولیه (فصل سوم)',
+    prev:'0.5%', fore:'0.3%', actual:null },
+
+  { d:'2026-10-30', t:'08:30', c:'CAD', i:'H',
+    en:'Canada GDP (M/M, Aug)',
+    fa:'تولید ناخالص داخلی کانادا — ماهانه (آگست)',
+    prev:'0.1%', fore:'0.1%', actual:null },
+
+  { d:'2026-10-30', t:'10:00', c:'USD', i:'M',
+    en:'Chicago PMI (Oct)',
+    fa:'شاخص مدیران خرید شیکاگو (اکتوبر)',
+    prev:'46.6', fore:'47.0', actual:null },
 
 ];
 
