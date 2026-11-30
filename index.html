@@ -297,129 +297,201 @@ body{background:var(--bg);color:var(--cream);font-family:var(--fb);direction:rtl
 
 <script>
 // ══════════════════════════════════════════════════════════════════
-//  REAL DATA — Week Nov 09-13, 2026 (US Eastern Time)
-//  Sources: Forex Factory / Investing.com / Trading Economics
+//  REAL DATA — Week Nov 30 – Dec 04, 2026
+//  Times below are US Eastern (ET) on the ET date. They are converted
+//  to Kabul time (UTC+4:30) automatically, with US daylight saving
+//  handled, and events are grouped by their Kabul date — so an Asian
+//  release on Sunday evening ET appears under Monday in Kabul.
+//  Sources: LiteFinance / investingLive / Rio Times weekly previews
 //  impact: H=High  M=Medium  L=Low
 //  actual: null = not yet released   string = official released value
 // ══════════════════════════════════════════════════════════════════
 const EVS = [
 
-  // ── دوشنبه ۹ نوامبر ──────────────────────────────────────
-  { d:'2026-11-09', t:'00:30', c:'CNY', i:'M',
-    en:'China CPI (Y/Y, Oct)',
-    fa:'شاخص قیمت مصرف‌کننده چین — سالانه (اکتوبر)',
-    prev:'0.4%', fore:'0.5%', actual:null },
-
-  { d:'2026-11-09', t:'00:30', c:'CNY', i:'M',
-    en:'China PPI (Y/Y, Oct)',
-    fa:'شاخص قیمت تولیدکننده چین — سالانه (اکتوبر)',
-    prev:'-2.3%', fore:'-2.1%', actual:null },
-
-  { d:'2026-11-09', t:'05:00', c:'EUR', i:'M',
-    en:'Eurozone Sentix Investor Confidence (Nov)',
-    fa:'شاخص اعتماد سرمایه‌گذاران Sentix منطقه یورو (نوامبر)',
-    prev:'-5.4', fore:'-4.0', actual:null },
-
-  { d:'2026-11-09', t:'08:30', c:'CAD', i:'M',
-    en:'Canada Building Permits (M/M, Sep)',
-    fa:'مجوزهای ساخت‌وساز کانادا — ماهانه (سپتامبر)',
+  // ── دوشنبه ۳۰ نوامبر (کابل) ──────────────────────────────
+  { d:'2026-11-29', t:'20:05', c:'JPY', i:'M',
+    en:'BoJ Governor Ueda Speaks',
+    fa:'سخنرانی رئیس بانک مرکزی ژاپن، اوئدا',
     prev:'—', fore:'—', actual:null },
 
-  // ── سه‌شنبه ۱۰ نوامبر ────────────────────────────────────
-  { d:'2026-11-10', t:'00:30', c:'AUD', i:'M',
-    en:'Westpac Consumer Sentiment (Nov)',
-    fa:'شاخص اعتماد مصرف‌کننده وستپک استرالیا (نوامبر)',
+  { d:'2026-11-29', t:'20:30', c:'CNY', i:'M',
+    en:'China NBS Manufacturing & Non-Manufacturing PMI (Nov)',
+    fa:'شاخص مدیران خرید تولیدی و غیرتولیدی رسمی چین (نوامبر)',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-11-10', t:'02:00', c:'GBP', i:'H',
-    en:'UK Employment: Unemployment Rate & Average Earnings (Sep)',
-    fa:'اشتغال بریتانیا: نرخ بیکاری و میانگین درآمد (سپتامبر)',
-    prev:'4.3% / 4.8%', fore:'4.4% / 4.6%', actual:null },
-
-  { d:'2026-11-10', t:'05:00', c:'EUR', i:'H',
-    en:'Germany ZEW Economic Sentiment (Nov)',
-    fa:'شاخص احساسات اقتصادی ZEW آلمان (نوامبر)',
+  { d:'2026-11-30', t:'02:00', c:'CHF', i:'M',
+    en:'Switzerland GDP (Q/Q, Q3)',
+    fa:'تولید ناخالص داخلی سویس — سه‌ماهه (فصل سوم)',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-11-10', t:'06:00', c:'USD', i:'M',
-    en:'NFIB Small Business Optimism Index (Oct)',
-    fa:'شاخص خوش‌بینی کسب‌وکارهای کوچک NFIB (اکتوبر)',
+  { d:'2026-11-30', t:'02:00', c:'EUR', i:'M',
+    en:'Germany Retail Sales (M/M, Oct)',
+    fa:'فروش خرده‌فروشی آلمان — ماهانه (اکتوبر)',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-11-10', t:'12:00', c:'USD', i:'M',
-    en:'Fed Chair Powell Speaks',
-    fa:'سخنرانی رئیس فدرال رزرو، پاول',
+  { d:'2026-11-30', t:'08:00', c:'EUR', i:'M',
+    en:'Germany CPI Preliminary (Y/Y, Nov)',
+    fa:'شاخص قیمت مصرف‌کننده آلمان — اولیه — سالانه (نوامبر)',
     prev:'—', fore:'—', actual:null },
 
-  // ── چهارشنبه ۱۱ نوامبر ───────────────────────────────────
-  { d:'2026-11-11', t:'02:00', c:'GBP', i:'M',
-    en:'UK GDP Monthly (M/M, Sep)',
-    fa:'تولید ناخالص داخلی ماهانه بریتانیا — ماهانه (سپتامبر)',
-    prev:'0.0%', fore:'0.1%', actual:null },
+  { d:'2026-11-30', t:'08:30', c:'CAD', i:'H',
+    en:'Canada GDP (M/M, Sep) & Q3',
+    fa:'تولید ناخالص داخلی کانادا — ماهانه (سپتامبر) و فصل سوم',
+    prev:'0.0%', fore:'-0.1%', actual:null },
 
-  { d:'2026-11-11', t:'08:30', c:'USD', i:'H',
-    en:'US CPI (M/M & Y/Y, Oct) ← Key event today',
-    fa:'شاخص قیمت مصرف‌کننده آمریکا — ماهانه و سالانه (اکتوبر) ← مهم‌ترین رویداد امروز',
-    prev:'0.2% / 2.4%', fore:'0.3% / 2.5%', actual:null },
+  // ── سه‌شنبه ۱ دسمبر (کابل) ───────────────────────────────
+  { d:'2026-11-30', t:'20:45', c:'CNY', i:'M',
+    en:'RatingDog China Manufacturing PMI (Nov)',
+    fa:'شاخص مدیران خرید بخش تولید چین RatingDog (نوامبر)',
+    prev:'—', fore:'—', actual:null },
 
-  { d:'2026-11-11', t:'08:30', c:'USD', i:'H',
-    en:'US Core CPI (M/M & Y/Y, Oct)',
-    fa:'شاخص هسته‌ای قیمت مصرف‌کننده آمریکا — ماهانه و سالانه (اکتوبر)',
-    prev:'0.3% / 3.1%', fore:'0.3% / 3.1%', actual:null },
+  { d:'2026-12-01', t:'03:15', c:'AUD', i:'M',
+    en:'RBA Governor Bullock Speaks',
+    fa:'سخنرانی رئیس بانک مرکزی استرالیا، بولاک',
+    prev:'—', fore:'—', actual:null },
 
-  { d:'2026-11-11', t:'10:30', c:'USD', i:'M',
+  { d:'2026-12-01', t:'04:00', c:'EUR', i:'M',
+    en:'Eurozone HCOB Manufacturing PMI Final (Nov)',
+    fa:'شاخص مدیران خرید بخش تولید منطقه یورو — نهایی (نوامبر)',
+    prev:'—', fore:'—', actual:null },
+
+  { d:'2026-12-01', t:'04:30', c:'GBP', i:'M',
+    en:'UK Manufacturing PMI Final (Nov)',
+    fa:'شاخص مدیران خرید بخش تولید بریتانیا — نهایی (نوامبر)',
+    prev:'—', fore:'—', actual:null },
+
+  { d:'2026-12-01', t:'05:00', c:'EUR', i:'H',
+    en:'Eurozone CPI Flash — Headline & Core (Y/Y, Nov)',
+    fa:'شاخص قیمت مصرف‌کننده منطقه یورو — اولیه — کل و هسته‌ای (نوامبر)',
+    prev:'—', fore:'—', actual:null },
+
+  { d:'2026-12-01', t:'10:00', c:'USD', i:'H',
+    en:'ISM Manufacturing PMI (Nov)',
+    fa:'شاخص مدیران خرید بخش تولید ISM آمریکا (نوامبر)',
+    prev:'55.5', fore:'55.2', actual:null },
+
+  { d:'2026-12-01', t:'10:00', c:'USD', i:'H',
+    en:'JOLTS Job Openings (Oct)',
+    fa:'فرصت‌های شغلی JOLTS آمریکا (اکتوبر)',
+    prev:'7.52M', fore:'7.50M', actual:null },
+
+  // ── چهارشنبه ۲ دسمبر (کابل) ──────────────────────────────
+  { d:'2026-12-01', t:'19:30', c:'AUD', i:'H',
+    en:'Australia GDP (Q/Q, Q3)',
+    fa:'تولید ناخالص داخلی استرالیا — سه‌ماهه (فصل سوم)',
+    prev:'0.4%', fore:'—', actual:null },
+
+  { d:'2026-12-02', t:'02:30', c:'CHF', i:'M',
+    en:'Switzerland CPI (M/M & Y/Y, Nov)',
+    fa:'شاخص قیمت مصرف‌کننده سویس — ماهانه و سالانه (نوامبر)',
+    prev:'0.2% / 1.5%', fore:'—', actual:null },
+
+  { d:'2026-12-02', t:'08:15', c:'USD', i:'H',
+    en:'ADP Non-Farm Employment Change (Nov)',
+    fa:'تغییر اشتغال بخش خصوصی ADP آمریکا (نوامبر)',
+    prev:'86K', fore:'80K', actual:null },
+
+  { d:'2026-12-02', t:'10:30', c:'USD', i:'M',
     en:'EIA Crude Oil Inventories (weekly)',
     fa:'ذخایر نفت خام EIA — هفتگی',
     prev:'—', fore:'—', actual:null },
 
-  // ── پنجشنبه ۱۲ نوامبر ────────────────────────────────────
-  { d:'2026-11-12', t:'00:30', c:'AUD', i:'H',
-    en:'Australia Employment Change & Unemployment Rate (Oct)',
-    fa:'تغییر اشتغال و نرخ بیکاری استرالیا (اکتوبر)',
-    prev:'+64.1K / 4.1%', fore:'+25K / 4.2%', actual:null },
+  // ── پنجشنبه ۳ دسمبر (کابل) ───────────────────────────────
+  { d:'2026-12-02', t:'19:30', c:'AUD', i:'M',
+    en:'Australia Trade Balance (Oct)',
+    fa:'تراز تجاری استرالیا (اکتوبر)',
+    prev:'A$2.83B', fore:'—', actual:null },
 
-  { d:'2026-11-12', t:'05:00', c:'EUR', i:'M',
-    en:'Eurozone Industrial Production (M/M, Sep)',
-    fa:'تولیدات صنعتی منطقه یورو — ماهانه (سپتامبر)',
-    prev:'-1.2%', fore:'0.3%', actual:null },
+  { d:'2026-12-02', t:'20:45', c:'CNY', i:'M',
+    en:'RatingDog China Services PMI (Nov)',
+    fa:'شاخص مدیران خرید بخش خدمات چین RatingDog (نوامبر)',
+    prev:'—', fore:'—', actual:null },
 
-  { d:'2026-11-12', t:'08:30', c:'USD', i:'H',
+  { d:'2026-12-03', t:'04:00', c:'EUR', i:'M',
+    en:'Eurozone HCOB Services PMI Final (Nov)',
+    fa:'شاخص مدیران خرید بخش خدمات منطقه یورو — نهایی (نوامبر)',
+    prev:'—', fore:'—', actual:null },
+
+  { d:'2026-12-03', t:'04:30', c:'GBP', i:'M',
+    en:'UK Services PMI Final (Nov)',
+    fa:'شاخص مدیران خرید بخش خدمات بریتانیا — نهایی (نوامبر)',
+    prev:'—', fore:'—', actual:null },
+
+  { d:'2026-12-03', t:'08:30', c:'USD', i:'H',
     en:'Initial Jobless Claims (weekly)',
     fa:'درخواست‌های اولیه بیکاری آمریکا — هفتگی',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-11-12', t:'08:30', c:'USD', i:'H',
-    en:'US PPI (M/M, Oct)',
-    fa:'شاخص قیمت تولیدکننده آمریکا — ماهانه (اکتوبر)',
-    prev:'0.0%', fore:'0.2%', actual:null },
+  { d:'2026-12-03', t:'10:00', c:'USD', i:'H',
+    en:'ISM Services PMI (Nov)',
+    fa:'شاخص مدیران خرید بخش خدمات ISM آمریکا (نوامبر)',
+    prev:'54.5', fore:'54.6', actual:null },
 
-  { d:'2026-11-12', t:'10:30', c:'USD', i:'M',
+  { d:'2026-12-03', t:'10:30', c:'USD', i:'M',
     en:'Natural Gas Storage (weekly)',
     fa:'ذخایر گاز طبیعی آمریکا — هفتگی',
     prev:'—', fore:'—', actual:null },
 
-  // ── جمعه ۱۳ نوامبر ───────────────────────────────────────
-  { d:'2026-11-13', t:'02:00', c:'GBP', i:'H',
-    en:'UK GDP (Q/Q, Q3 Preliminary)',
-    fa:'تولید ناخالص داخلی بریتانیا — سه‌ماهه — اولیه (فصل سوم)',
-    prev:'0.5%', fore:'0.3%', actual:null },
+  // ── جمعه ۴ دسمبر (کابل) ──────────────────────────────────
+  { d:'2026-12-04', t:'05:00', c:'EUR', i:'M',
+    en:'Eurozone Retail Sales (M/M, Oct)',
+    fa:'فروش خرده‌فروشی منطقه یورو — ماهانه (اکتوبر)',
+    prev:'—', fore:'—', actual:null },
 
-  { d:'2026-11-13', t:'04:00', c:'EUR', i:'M',
-    en:'Germany GDP Flash (Q/Q, Q3)',
-    fa:'تولید ناخالص داخلی آلمان — اولیه — سه‌ماهه (فصل سوم)',
-    prev:'-0.1%', fore:'0.1%', actual:null },
+  { d:'2026-12-04', t:'08:30', c:'USD', i:'H',
+    en:'US Non-Farm Payrolls (Nov) ← Key event of the week',
+    fa:'تغییر اشتغال بخش غیرکشاورزی آمریکا (نوامبر) ← مهم‌ترین رویداد هفته',
+    prev:'165K', fore:'90K', actual:null },
 
-  { d:'2026-11-13', t:'08:30', c:'USD', i:'H',
-    en:'US Retail Sales (M/M, Oct)',
-    fa:'فروش خرده‌فروشی آمریکا — ماهانه (اکتوبر)',
+  { d:'2026-12-04', t:'08:30', c:'USD', i:'H',
+    en:'US Unemployment Rate (Nov)',
+    fa:'نرخ بیکاری آمریکا (نوامبر)',
+    prev:'4.1%', fore:'4.1%', actual:null },
+
+  { d:'2026-12-04', t:'08:30', c:'USD', i:'H',
+    en:'US Average Hourly Earnings (M/M, Nov)',
+    fa:'میانگین دستمزد ساعتی آمریکا — ماهانه (نوامبر)',
     prev:'0.4%', fore:'0.3%', actual:null },
 
-  { d:'2026-11-13', t:'10:00', c:'USD', i:'M',
-    en:'Michigan Consumer Sentiment Prelim (Nov)',
-    fa:'شاخص احساسات مصرف‌کننده میشیگان — اولیه (نوامبر)',
-    prev:'68.9', fore:'69.5', actual:null },
+  { d:'2026-12-04', t:'08:30', c:'CAD', i:'H',
+    en:'Canada Employment Change & Unemployment Rate (Nov)',
+    fa:'تغییر اشتغال و نرخ بیکاری کانادا (نوامبر)',
+    prev:'-4.7K / 6.7%', fore:'+20.3K / 6.7%', actual:null },
+
+  { d:'2026-12-04', t:'10:00', c:'USD', i:'M',
+    en:'Michigan Consumer Sentiment Prelim (Dec)',
+    fa:'شاخص احساسات مصرف‌کننده میشیگان — اولیه (دسمبر)',
+    prev:'—', fore:'—', actual:null },
 
 ];
+
+// ── Convert ET → Kabul (UTC+4:30), handling US daylight saving ────
+// EDT (UTC-4) from 2nd Sunday of March to 1st Sunday of November,
+// EST (UTC-5) otherwise. After this runs, ev.d / ev.t are Kabul date
+// and time, and ev.utc is the release instant in ms.
+function etHoursBehindUTC(y, m, d) {
+  const nthSunday = (mon, n) => {
+    const first = new Date(Date.UTC(y, mon, 1)).getUTCDay();
+    return 1 + ((7 - first) % 7) + (n - 1) * 7;
+  };
+  const t = Date.UTC(y, m - 1, d);
+  const dstStart = Date.UTC(y, 2, nthSunday(2, 2));
+  const dstEnd   = Date.UTC(y, 10, nthSunday(10, 1));
+  return (t >= dstStart && t < dstEnd) ? 4 : 5;
+}
+(function convertEventsToKabul() {
+  const pad = n => String(n).padStart(2, '0');
+  for (const ev of EVS) {
+    if (!ev.t || ev.t === '—') continue;
+    const [y, mo, da] = ev.d.split('-').map(Number);
+    const [hh, mm]    = ev.t.split(':').map(Number);
+    const utc = Date.UTC(y, mo - 1, da, hh, mm) + etHoursBehindUTC(y, mo, da) * 3600e3;
+    const k   = new Date(utc + 4.5 * 3600e3);
+    ev.utc = utc;
+    ev.d = `${k.getUTCFullYear()}-${pad(k.getUTCMonth() + 1)}-${pad(k.getUTCDate())}`;
+    ev.t = `${pad(k.getUTCHours())}:${pad(k.getUTCMinutes())}`;
+  }
+})();
 
 // Dari weekday / month names
 const WD = ['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
@@ -464,14 +536,14 @@ function render() {
 
   for (const [day, evs] of Object.entries(byDay).sort()) {
     const dt = new Date(day + 'T12:00:00');
-    const isToday = day === now.toISOString().slice(0,10);
+    const isToday = day === new Date(now.getTime() + 4.5*3600e3).toISOString().slice(0,10);
     const dateStr = `${dt.getDate()} ${MFA[dt.getMonth()]} ۲۰۲۶`;
 
     let rows = '';
     for (const ev of evs) {
       let evDT = null;
-      if (ev.t !== '—') {
-        evDT = new Date(day + 'T' + ev.t + ':00');
+      if (ev.utc) {
+        evDT = new Date(ev.utc);
       }
       const isPast = evDT && evDT < now;
       const isNow  = evDT && Math.abs(evDT - now) < 45*60*1000;
@@ -482,11 +554,11 @@ function render() {
         isNow?'nowrow':''
       ].join(' ');
 
-      // Time — convert ET (UTC-4) to Kabul (UTC+4:30)
+      // Time — ev.t is already Kabul time (converted at load)
       let tDisp = '<span class="dash">—</span>';
       if (ev.t !== '—') {
         const [hh,mm] = ev.t.split(':').map(Number);
-        const totalMins = hh*60 + mm + 8*60 + 30; // +8h30 = Kabul offset from ET
+        const totalMins = hh*60 + mm;
         const nextDay   = totalMins >= 24*60;
         const kMins     = totalMins % (24*60);
         const kh = Math.floor(kMins/60), km = kMins%60;
@@ -588,12 +660,12 @@ const C = {
   XBR:'#94a3b8', NG:'#6ee7b7',
 };
 
-// Convert ET (UTC-4) time string to Kabul (UTC+4:30)
+// Format a Kabul time string (events are converted to Kabul at load)
 // Returns { display: '۱۷:۰۰', nextDay: false }
 function etToKabul(timeStr) {
   if (!timeStr || timeStr === '—') return { display: '—', nextDay: false };
   const [h, m] = timeStr.split(':').map(Number);
-  const totalMins = h * 60 + m + 8 * 60 + 30; // ET + 8h30m = Kabul
+  const totalMins = h * 60 + m;
   const nextDay   = totalMins >= 24 * 60;
   const kMins     = totalMins % (24 * 60);
   const kh = Math.floor(kMins / 60);
@@ -608,7 +680,7 @@ function etToKabul(timeStr) {
 function etToKabulLatin(timeStr) {
   if (!timeStr || timeStr === '—') return { display: '—', nextDay: false };
   const [h, m] = timeStr.split(':').map(Number);
-  const totalMins = h * 60 + m + 8 * 60 + 30;
+  const totalMins = h * 60 + m;
   const nextDay   = totalMins >= 24 * 60;
   const kMins     = totalMins % (24 * 60);
   const kh = Math.floor(kMins / 60);
