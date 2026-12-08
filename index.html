@@ -297,170 +297,135 @@ body{background:var(--bg);color:var(--cream);font-family:var(--fb);direction:rtl
 
 <script>
 // ══════════════════════════════════════════════════════════════════
-//  REAL DATA — Week Nov 30 – Dec 04, 2026
+//  REAL DATA — Week Dec 07 – Dec 11, 2026
 //  Times below are US Eastern (ET) on the ET date. They are converted
 //  to Kabul time (UTC+4:30) automatically, with US daylight saving
 //  handled, and events are grouped by their Kabul date — so an Asian
 //  release on Sunday evening ET appears under Monday in Kabul.
-//  Sources: LiteFinance / investingLive / Rio Times weekly previews
+//  Sources: Newsquawk / FatTail / Markets Unpacked weekly previews
 //  impact: H=High  M=Medium  L=Low
 //  actual: null = not yet released   string = official released value
 // ══════════════════════════════════════════════════════════════════
 const EVS = [
 
-  // ── دوشنبه ۳۰ نوامبر (کابل) ──────────────────────────────
-  { d:'2026-11-29', t:'20:05', c:'JPY', i:'M',
-    en:'BoJ Governor Ueda Speaks',
-    fa:'سخنرانی رئیس بانک مرکزی ژاپن، اوئدا',
+  // ── دوشنبه ۷ دسمبر (کابل) ────────────────────────────────
+  { d:'2026-12-06', t:'18:50', c:'JPY', i:'M',
+    en:'Japan GDP 2nd Preliminary (Q/Q, Q3)',
+    fa:'تولید ناخالص داخلی ژاپن — برآورد دوم — سه‌ماهه (فصل سوم)',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-11-29', t:'20:30', c:'CNY', i:'M',
-    en:'China NBS Manufacturing & Non-Manufacturing PMI (Nov)',
-    fa:'شاخص مدیران خرید تولیدی و غیرتولیدی رسمی چین (نوامبر)',
+  { d:'2026-12-07', t:'02:00', c:'EUR', i:'M',
+    en:'Germany Factory Orders (M/M, Oct)',
+    fa:'سفارشات کارخانه‌ای آلمان — ماهانه (اکتوبر)',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-11-30', t:'02:00', c:'CHF', i:'M',
-    en:'Switzerland GDP (Q/Q, Q3)',
-    fa:'تولید ناخالص داخلی سویس — سه‌ماهه (فصل سوم)',
+  { d:'2026-12-07', t:'05:00', c:'EUR', i:'M',
+    en:'Eurozone GDP 3rd Estimate & Employment (Q3)',
+    fa:'تولید ناخالص داخلی و اشتغال منطقه یورو — برآورد سوم (فصل سوم)',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-11-30', t:'02:00', c:'EUR', i:'M',
-    en:'Germany Retail Sales (M/M, Oct)',
-    fa:'فروش خرده‌فروشی آلمان — ماهانه (اکتوبر)',
+  // ── سه‌شنبه ۸ دسمبر (کابل) ───────────────────────────────
+  { d:'2026-12-07', t:'19:30', c:'AUD', i:'M',
+    en:'NAB Business Confidence (Nov)',
+    fa:'شاخص اعتماد کسب‌وکار NAB استرالیا (نوامبر)',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-11-30', t:'08:00', c:'EUR', i:'M',
-    en:'Germany CPI Preliminary (Y/Y, Nov)',
-    fa:'شاخص قیمت مصرف‌کننده آلمان — اولیه — سالانه (نوامبر)',
+  { d:'2026-12-07', t:'22:00', c:'CNY', i:'M',
+    en:'China Trade Balance (Nov)',
+    fa:'تراز تجاری چین (نوامبر)',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-11-30', t:'08:30', c:'CAD', i:'H',
-    en:'Canada GDP (M/M, Sep) & Q3',
-    fa:'تولید ناخالص داخلی کانادا — ماهانه (سپتامبر) و فصل سوم',
-    prev:'0.0%', fore:'-0.1%', actual:null },
+  { d:'2026-12-07', t:'22:30', c:'AUD', i:'H',
+    en:'RBA Interest Rate Decision',
+    fa:'تصمیم نرخ بهره بانک مرکزی استرالیا (RBA)',
+    prev:'4.85%', fore:'4.85%', actual:null },
 
-  // ── سه‌شنبه ۱ دسمبر (کابل) ───────────────────────────────
-  { d:'2026-11-30', t:'20:45', c:'CNY', i:'M',
-    en:'RatingDog China Manufacturing PMI (Nov)',
-    fa:'شاخص مدیران خرید بخش تولید چین RatingDog (نوامبر)',
+  { d:'2026-12-08', t:'02:00', c:'EUR', i:'M',
+    en:'Germany Industrial Production (M/M, Oct)',
+    fa:'تولیدات صنعتی آلمان — ماهانه (اکتوبر)',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-12-01', t:'03:15', c:'AUD', i:'M',
-    en:'RBA Governor Bullock Speaks',
-    fa:'سخنرانی رئیس بانک مرکزی استرالیا، بولاک',
+  { d:'2026-12-08', t:'08:30', c:'USD', i:'M',
+    en:'US Trade Balance (Oct)',
+    fa:'تراز تجاری آمریکا (اکتوبر)',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-12-01', t:'04:00', c:'EUR', i:'M',
-    en:'Eurozone HCOB Manufacturing PMI Final (Nov)',
-    fa:'شاخص مدیران خرید بخش تولید منطقه یورو — نهایی (نوامبر)',
+  { d:'2026-12-08', t:'08:30', c:'CAD', i:'M',
+    en:'Canada Trade Balance (Oct)',
+    fa:'تراز تجاری کانادا (اکتوبر)',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-12-01', t:'04:30', c:'GBP', i:'M',
-    en:'UK Manufacturing PMI Final (Nov)',
-    fa:'شاخص مدیران خرید بخش تولید بریتانیا — نهایی (نوامبر)',
-    prev:'—', fore:'—', actual:null },
+  // ── چهارشنبه ۹ دسمبر (کابل) ──────────────────────────────
+  { d:'2026-12-08', t:'20:00', c:'NZD', i:'H',
+    en:'RBNZ Interest Rate Decision & Monetary Policy Statement',
+    fa:'تصمیم نرخ بهره و بیانیه سیاست پولی بانک مرکزی نیوزیلند (RBNZ)',
+    prev:'2.75%', fore:'3.00%', actual:null },
 
-  { d:'2026-12-01', t:'05:00', c:'EUR', i:'H',
-    en:'Eurozone CPI Flash — Headline & Core (Y/Y, Nov)',
-    fa:'شاخص قیمت مصرف‌کننده منطقه یورو — اولیه — کل و هسته‌ای (نوامبر)',
-    prev:'—', fore:'—', actual:null },
+  { d:'2026-12-08', t:'20:30', c:'CNY', i:'M',
+    en:'China CPI & PPI (Y/Y, Nov)',
+    fa:'شاخص قیمت مصرف‌کننده و تولیدکننده چین — سالانه (نوامبر)',
+    prev:'0.7% / 5.7%', fore:'—', actual:null },
 
-  { d:'2026-12-01', t:'10:00', c:'USD', i:'H',
-    en:'ISM Manufacturing PMI (Nov)',
-    fa:'شاخص مدیران خرید بخش تولید ISM آمریکا (نوامبر)',
-    prev:'55.5', fore:'55.2', actual:null },
+  { d:'2026-12-09', t:'09:45', c:'CAD', i:'H',
+    en:'Bank of Canada Interest Rate Decision',
+    fa:'تصمیم نرخ بهره بانک مرکزی کانادا',
+    prev:'2.50%', fore:'2.75%', actual:null },
 
-  { d:'2026-12-01', t:'10:00', c:'USD', i:'H',
-    en:'JOLTS Job Openings (Oct)',
-    fa:'فرصت‌های شغلی JOLTS آمریکا (اکتوبر)',
-    prev:'7.52M', fore:'7.50M', actual:null },
+  { d:'2026-12-09', t:'10:00', c:'USD', i:'M',
+    en:'US Existing Home Sales (Nov)',
+    fa:'فروش خانه‌های موجود آمریکا (نوامبر)',
+    prev:'—', fore:'3.65M', actual:null },
 
-  // ── چهارشنبه ۲ دسمبر (کابل) ──────────────────────────────
-  { d:'2026-12-01', t:'19:30', c:'AUD', i:'H',
-    en:'Australia GDP (Q/Q, Q3)',
-    fa:'تولید ناخالص داخلی استرالیا — سه‌ماهه (فصل سوم)',
-    prev:'0.4%', fore:'—', actual:null },
-
-  { d:'2026-12-02', t:'02:30', c:'CHF', i:'M',
-    en:'Switzerland CPI (M/M & Y/Y, Nov)',
-    fa:'شاخص قیمت مصرف‌کننده سویس — ماهانه و سالانه (نوامبر)',
-    prev:'0.2% / 1.5%', fore:'—', actual:null },
-
-  { d:'2026-12-02', t:'08:15', c:'USD', i:'H',
-    en:'ADP Non-Farm Employment Change (Nov)',
-    fa:'تغییر اشتغال بخش خصوصی ADP آمریکا (نوامبر)',
-    prev:'86K', fore:'80K', actual:null },
-
-  { d:'2026-12-02', t:'10:30', c:'USD', i:'M',
+  { d:'2026-12-09', t:'10:30', c:'USD', i:'M',
     en:'EIA Crude Oil Inventories (weekly)',
     fa:'ذخایر نفت خام EIA — هفتگی',
     prev:'—', fore:'—', actual:null },
 
-  // ── پنجشنبه ۳ دسمبر (کابل) ───────────────────────────────
-  { d:'2026-12-02', t:'19:30', c:'AUD', i:'M',
-    en:'Australia Trade Balance (Oct)',
-    fa:'تراز تجاری استرالیا (اکتوبر)',
-    prev:'A$2.83B', fore:'—', actual:null },
+  { d:'2026-12-09', t:'14:00', c:'USD', i:'H',
+    en:'FOMC Rate Decision & Projections ← Key event of the week',
+    fa:'تصمیم نرخ بهره فدرال رزرو و پیش‌بینی‌های اقتصادی ← مهم‌ترین رویداد هفته',
+    prev:'3.75–4.00%', fore:'4.00–4.25%', actual:null },
 
-  { d:'2026-12-02', t:'20:45', c:'CNY', i:'M',
-    en:'RatingDog China Services PMI (Nov)',
-    fa:'شاخص مدیران خرید بخش خدمات چین RatingDog (نوامبر)',
+  { d:'2026-12-09', t:'14:30', c:'USD', i:'H',
+    en:'FOMC Press Conference',
+    fa:'کنفرانس خبری فدرال رزرو',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-12-03', t:'04:00', c:'EUR', i:'M',
-    en:'Eurozone HCOB Services PMI Final (Nov)',
-    fa:'شاخص مدیران خرید بخش خدمات منطقه یورو — نهایی (نوامبر)',
-    prev:'—', fore:'—', actual:null },
+  // ── پنجشنبه ۱۰ دسمبر (کابل) ──────────────────────────────
+  { d:'2026-12-10', t:'03:30', c:'CHF', i:'H',
+    en:'SNB Interest Rate Decision',
+    fa:'تصمیم نرخ بهره بانک ملی سویس (SNB)',
+    prev:'0.00%', fore:'0.00%', actual:null },
 
-  { d:'2026-12-03', t:'04:30', c:'GBP', i:'M',
-    en:'UK Services PMI Final (Nov)',
-    fa:'شاخص مدیران خرید بخش خدمات بریتانیا — نهایی (نوامبر)',
-    prev:'—', fore:'—', actual:null },
+  { d:'2026-12-10', t:'08:30', c:'USD', i:'H',
+    en:'US CPI (M/M & Y/Y, Nov)',
+    fa:'شاخص قیمت مصرف‌کننده آمریکا — ماهانه و سالانه (نوامبر)',
+    prev:'0.4% / 3.7%', fore:'0.0% / 3.7%', actual:null },
 
-  { d:'2026-12-03', t:'08:30', c:'USD', i:'H',
+  { d:'2026-12-10', t:'08:30', c:'USD', i:'H',
+    en:'US Core CPI (M/M & Y/Y, Nov)',
+    fa:'شاخص هسته‌ای قیمت مصرف‌کننده آمریکا — ماهانه و سالانه (نوامبر)',
+    prev:'0.3% / 2.6%', fore:'0.2% / 2.9%', actual:null },
+
+  { d:'2026-12-10', t:'08:30', c:'USD', i:'H',
     en:'Initial Jobless Claims (weekly)',
     fa:'درخواست‌های اولیه بیکاری آمریکا — هفتگی',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-12-03', t:'10:00', c:'USD', i:'H',
-    en:'ISM Services PMI (Nov)',
-    fa:'شاخص مدیران خرید بخش خدمات ISM آمریکا (نوامبر)',
-    prev:'54.5', fore:'54.6', actual:null },
-
-  { d:'2026-12-03', t:'10:30', c:'USD', i:'M',
+  { d:'2026-12-10', t:'10:30', c:'USD', i:'M',
     en:'Natural Gas Storage (weekly)',
     fa:'ذخایر گاز طبیعی آمریکا — هفتگی',
     prev:'—', fore:'—', actual:null },
 
-  // ── جمعه ۴ دسمبر (کابل) ──────────────────────────────────
-  { d:'2026-12-04', t:'05:00', c:'EUR', i:'M',
-    en:'Eurozone Retail Sales (M/M, Oct)',
-    fa:'فروش خرده‌فروشی منطقه یورو — ماهانه (اکتوبر)',
-    prev:'—', fore:'—', actual:null },
+  // ── جمعه ۱۱ دسمبر (کابل) ─────────────────────────────────
+  { d:'2026-12-11', t:'02:00', c:'GBP', i:'H',
+    en:'UK GDP Monthly (M/M, Oct)',
+    fa:'تولید ناخالص داخلی ماهانه بریتانیا — ماهانه (اکتوبر)',
+    prev:'—', fore:'0.1%', actual:null },
 
-  { d:'2026-12-04', t:'08:30', c:'USD', i:'H',
-    en:'US Non-Farm Payrolls (Nov) ← Key event of the week',
-    fa:'تغییر اشتغال بخش غیرکشاورزی آمریکا (نوامبر) ← مهم‌ترین رویداد هفته',
-    prev:'165K', fore:'90K', actual:null },
-
-  { d:'2026-12-04', t:'08:30', c:'USD', i:'H',
-    en:'US Unemployment Rate (Nov)',
-    fa:'نرخ بیکاری آمریکا (نوامبر)',
-    prev:'4.1%', fore:'4.1%', actual:null },
-
-  { d:'2026-12-04', t:'08:30', c:'USD', i:'H',
-    en:'US Average Hourly Earnings (M/M, Nov)',
-    fa:'میانگین دستمزد ساعتی آمریکا — ماهانه (نوامبر)',
-    prev:'0.4%', fore:'0.3%', actual:null },
-
-  { d:'2026-12-04', t:'08:30', c:'CAD', i:'H',
-    en:'Canada Employment Change & Unemployment Rate (Nov)',
-    fa:'تغییر اشتغال و نرخ بیکاری کانادا (نوامبر)',
-    prev:'-4.7K / 6.7%', fore:'+20.3K / 6.7%', actual:null },
-
-  { d:'2026-12-04', t:'10:00', c:'USD', i:'M',
-    en:'Michigan Consumer Sentiment Prelim (Dec)',
-    fa:'شاخص احساسات مصرف‌کننده میشیگان — اولیه (دسمبر)',
+  { d:'2026-12-11', t:'14:00', c:'USD', i:'M',
+    en:'Fed Governor Waller Speaks',
+    fa:'سخنرانی والر، عضو هیئت‌مدیره فدرال رزرو',
     prev:'—', fore:'—', actual:null },
 
 ];
