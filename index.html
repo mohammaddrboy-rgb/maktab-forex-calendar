@@ -297,116 +297,86 @@ body{background:var(--bg);color:var(--cream);font-family:var(--fb);direction:rtl
 
 <script>
 // ══════════════════════════════════════════════════════════════════
-//  REAL DATA — Week Dec 21 – Dec 25, 2026 (Christmas week)
+//  REAL DATA — Week Dec 28, 2026 – Jan 01, 2027 (New Year week)
 //  Times below are US Eastern (ET) on the ET date. They are converted
 //  to Kabul time (UTC+4:30) automatically, with US daylight saving
 //  handled, and events are grouped by their Kabul date — so an Asian
 //  release on Sunday evening ET appears under Monday in Kabul.
-//  t:'—' = time not confirmed (shown as — and not converted)
-//  Sources: LiteFinance / FinPip / TraderFactor / TraderSKE / RoboForex weekly previews
+//  t:'—' = time not confirmed / all-day item (shown as — and not converted)
+//  Sources: eOption / Finwire / NDFX / LiteFinance weekly calendars
 //  impact: H=High  M=Medium  L=Low
 //  actual: null = not yet released   string = official released value
 // ══════════════════════════════════════════════════════════════════
 const EVS = [
 
-  // ── دوشنبه ۲۱ دسمبر (کابل) ───────────────────────────────
-  { d:'2026-12-20', t:'20:15', c:'CNY', i:'M',
-    en:'PBoC Loan Prime Rate (1-Year)',
-    fa:'نرخ بهره پایه وام بانک مرکزی چین — یک‌ساله',
-    prev:'3.00%', fore:'3.00%', actual:'3.00%' },
-
-  { d:'2026-12-21', t:'10:00', c:'EUR', i:'M',
-    en:'Eurozone Consumer Confidence Flash (Dec)',
-    fa:'شاخص اعتماد مصرف‌کننده منطقه یورو — اولیه (دسمبر)',
+  // ── دوشنبه ۲۸ دسمبر (کابل) ───────────────────────────────
+  { d:'2026-12-28', t:'—', c:'GBP', i:'L',
+    en:'Boxing Day (observed): UK, Canada & Australia markets closed',
+    fa:'تعطیلی Boxing Day: بازارهای بریتانیا، کانادا و استرالیا تعطیل',
     prev:'—', fore:'—', actual:null },
 
-  // ── سه‌شنبه ۲۲ دسمبر (کابل) ──────────────────────────────
-  { d:'2026-12-22', t:'—', c:'JPY', i:'L',
-    en:'BoJ Minutes of October Meeting (time not confirmed)',
-    fa:'صورت‌جلسه نشست اکتوبر بانک مرکزی ژاپن (ساعت تأیید نشده)',
+  { d:'2026-12-28', t:'08:30', c:'USD', i:'M',
+    en:'US Advance Goods Trade Balance (Nov)',
+    fa:'تراز تجاری کالایی آمریکا — اولیه (نوامبر)',
+    prev:'-150.3B', fore:'-145.7B', actual:null },
+
+  // ── سه‌شنبه ۲۹ دسمبر (کابل) ──────────────────────────────
+  { d:'2026-12-28', t:'18:50', c:'JPY', i:'M',
+    en:'Japan Industrial Production (M/M) & Retail Sales (Y/Y), Nov',
+    fa:'تولیدات صنعتی (ماهانه) و فروش خرده‌فروشی (سالانه) ژاپن (نوامبر)',
+    prev:'-1.4% / 3.6%', fore:'1.3% / 2.7%', actual:null },
+
+  { d:'2026-12-28', t:'18:50', c:'JPY', i:'M',
+    en:'BoJ Summary of Opinions (Dec meeting)',
+    fa:'خلاصه دیدگاه‌های نشست دسمبر بانک مرکزی ژاپن',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-12-21', t:'19:30', c:'AUD', i:'M',
-    en:'RBA Meeting Minutes (Dec)',
-    fa:'صورت‌جلسه نشست دسمبر بانک مرکزی استرالیا (RBA)',
-    prev:'—', fore:'—', actual:null },
+  { d:'2026-12-29', t:'09:00', c:'USD', i:'M',
+    en:'S&P Case-Shiller 20-City Home Prices (Y/Y, Oct)',
+    fa:'شاخص قیمت مسکن ۲۰ شهر کیس-شیلر آمریکا — سالانه (اکتوبر)',
+    prev:'—', fore:'2.4%', actual:null },
 
-  { d:'2026-12-22', t:'02:00', c:'GBP', i:'M',
-    en:'UK GDP Final (Q/Q, Q3)',
-    fa:'تولید ناخالص داخلی بریتانیا — نهایی — سه‌ماهه (فصل سوم)',
-    prev:'0.7%', fore:'0.7%', actual:null },
+  // ── چهارشنبه ۳۰ دسمبر (کابل) ─────────────────────────────
+  { d:'2026-12-30', t:'09:45', c:'USD', i:'M',
+    en:'Chicago PMI (Dec)',
+    fa:'شاخص مدیران خرید شیکاگو (دسمبر)',
+    prev:'57.4', fore:'56.1', actual:null },
 
-  { d:'2026-12-22', t:'10:00', c:'USD', i:'H',
-    en:'CB Consumer Confidence (Dec)',
-    fa:'شاخص اعتماد مصرف‌کننده Conference Board آمریکا (دسمبر)',
-    prev:'103.3', fore:'101.6', actual:null },
-
-  // ── چهارشنبه ۲۳ دسمبر (کابل) ─────────────────────────────
-  { d:'2026-12-23', t:'08:30', c:'USD', i:'H',
-    en:'US Core PCE Price Index (M/M & Y/Y, Nov) ← Key event of the week',
-    fa:'شاخص هسته‌ای قیمت مخارج مصرف شخصی آمریکا — ماهانه و سالانه (نوامبر) ← مهم‌ترین رویداد هفته',
-    prev:'0.3% / 3.3%', fore:'0.2% / 3.4%', actual:null },
-
-  { d:'2026-12-23', t:'08:30', c:'USD', i:'H',
-    en:'US PCE Price Index (Y/Y, Nov)',
-    fa:'شاخص قیمت مخارج مصرف شخصی آمریکا — سالانه (نوامبر)',
-    prev:'3.8%', fore:'3.7%', actual:null },
-
-  { d:'2026-12-23', t:'08:30', c:'USD', i:'H',
-    en:'US GDP Third Estimate (Q/Q annualized, Q3)',
-    fa:'تولید ناخالص داخلی آمریکا — برآورد سوم — سالانه‌شده (فصل سوم)',
-    prev:'4.3%', fore:'4.3%', actual:null },
-
-  { d:'2026-12-23', t:'08:30', c:'USD', i:'M',
-    en:'US Personal Income & Spending (M/M, Nov)',
-    fa:'درآمد و مخارج شخصی آمریکا — ماهانه (نوامبر)',
-    prev:'—', fore:'0.3% / 0.3%', actual:null },
-
-  { d:'2026-12-23', t:'08:30', c:'USD', i:'M',
-    en:'US Durable Goods Orders (M/M, Nov)',
-    fa:'سفارشات کالاهای بادوام آمریکا — ماهانه (نوامبر)',
-    prev:'—', fore:'-0.5%', actual:null },
-
-  { d:'2026-12-23', t:'08:30', c:'CAD', i:'H',
-    en:'Canada GDP (M/M, Oct)',
-    fa:'تولید ناخالص داخلی کانادا — ماهانه (اکتوبر)',
-    prev:'-0.3%', fore:'0.2%', actual:null },
-
-  { d:'2026-12-23', t:'10:00', c:'USD', i:'M',
-    en:'US New Home Sales (Nov)',
-    fa:'فروش خانه‌های نوساز آمریکا (نوامبر)',
-    prev:'—', fore:'—', actual:null },
-
-  { d:'2026-12-23', t:'10:30', c:'USD', i:'M',
+  { d:'2026-12-30', t:'10:30', c:'USD', i:'M',
     en:'EIA Crude Oil Inventories (weekly)',
     fa:'ذخایر نفت خام EIA — هفتگی',
     prev:'—', fore:'—', actual:null },
 
-  // ── پنجشنبه ۲۴ دسمبر (کابل) — شب کریسمس ─────────────────
-  { d:'2026-12-23', t:'20:05', c:'JPY', i:'M',
-    en:'BoJ Governor Ueda Speaks (first since Dec 18 hike)',
-    fa:'سخنرانی رئیس بانک مرکزی ژاپن، اوئدا (نخستین سخنرانی پس از افزایش نرخ ۱۸ دسمبر)',
+  { d:'2026-12-30', t:'14:00', c:'USD', i:'H',
+    en:'FOMC Meeting Minutes (Dec 8–9) ← Key event of the week',
+    fa:'صورت‌جلسه نشست ۸ و ۹ دسمبر فدرال رزرو ← مهم‌ترین رویداد هفته',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-12-24', t:'08:30', c:'USD', i:'H',
+  // ── پنجشنبه ۳۱ دسمبر (کابل) — شب سال نو ─────────────────
+  { d:'2026-12-30', t:'20:30', c:'CNY', i:'M',
+    en:'China NBS Manufacturing & Non-Manufacturing PMI (Dec)',
+    fa:'شاخص مدیران خرید تولیدی و غیرتولیدی رسمی چین (دسمبر)',
+    prev:'49.4 / 49.7', fore:'49.3 / 49.7', actual:null },
+
+  { d:'2026-12-31', t:'08:30', c:'USD', i:'H',
     en:'Initial Jobless Claims (weekly)',
     fa:'درخواست‌های اولیه بیکاری آمریکا — هفتگی',
+    prev:'181K', fore:'185K', actual:null },
+
+  { d:'2026-12-31', t:'10:30', c:'USD', i:'M',
+    en:'Natural Gas Storage (weekly)',
+    fa:'ذخایر گاز طبیعی آمریکا — هفتگی',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-12-24', t:'13:00', c:'USD', i:'L',
-    en:'Christmas Eve: US stock markets close early (UK closes 12:30 GMT)',
-    fa:'شب کریسمس: بازارهای سهام آمریکا زودتر بسته می‌شوند (لندن ساعت ۱۷:۰۰ کابل)',
+  { d:'2026-12-31', t:'—', c:'EUR', i:'L',
+    en:'New Year\'s Eve: some European & Asian markets close early; thin liquidity',
+    fa:'شب سال نو: برخی بازارهای اروپایی و آسیایی زودتر بسته می‌شوند؛ نقدینگی پایین',
     prev:'—', fore:'—', actual:null },
 
-  // ── جمعه ۲۵ دسمبر (کابل) — کریسمس ───────────────────────
-  { d:'2026-12-24', t:'18:30', c:'JPY', i:'M',
-    en:'Tokyo Core CPI (Y/Y, Dec)',
-    fa:'شاخص هسته‌ای قیمت مصرف‌کننده توکیو — سالانه (دسمبر)',
-    prev:'2.9%', fore:'3.2%', actual:null },
-
-  { d:'2026-12-25', t:'—', c:'USD', i:'L',
-    en:'Christmas Day — US, UK, Europe, Canada, Australia & NZ markets closed; thin liquidity',
-    fa:'روز کریسمس — بازارهای آمریکا، بریتانیا، اروپا، کانادا، استرالیا و نیوزیلند تعطیل؛ نقدینگی پایین',
+  // ── جمعه ۱ جنوری ۲۰۲۷ (کابل) — سال نو ───────────────────
+  { d:'2027-01-01', t:'—', c:'USD', i:'L',
+    en:'New Year\'s Day — global markets closed; forex reopens Sunday night (Jan 3)',
+    fa:'روز سال نو — بازارهای جهانی تعطیل؛ بازار فارکس شب یکشنبه (۳ جنوری) باز می‌شود',
     prev:'—', fore:'—', actual:null },
 
 ];
@@ -483,7 +453,7 @@ function render() {
   for (const [day, evs] of Object.entries(byDay).sort()) {
     const dt = new Date(day + 'T12:00:00');
     const isToday = day === new Date(now.getTime() + 4.5*3600e3).toISOString().slice(0,10);
-    const dateStr = `${dt.getDate()} ${MFA[dt.getMonth()]} ۲۰۲۶`;
+    const dateStr = `${dt.getDate()} ${MFA[dt.getMonth()]} ${String(dt.getFullYear()).replace(/\d/g, d=>'۰۱۲۳۴۵۶۷۸۹'[d])}`;
 
     let rows = '';
     for (const ev of evs) {
@@ -802,7 +772,7 @@ function drawDayCanvas(day, evList, isStory) {
   const dt   = new Date(day + 'T12:00:00');
   const wd   = WD[dt.getDay()];
   const MONTHS_LAT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const ds   = `${dt.getDate()} ${MONTHS_LAT[dt.getMonth()]} 2026`;
+  const ds   = `${dt.getDate()} ${MONTHS_LAT[dt.getMonth()]} ${dt.getFullYear()}`;
 
   let y = HDR_H + TITLE_H + LEG_H + GAP_TOP + GAP_PRE;
   ctx.fillStyle = C.mid;
