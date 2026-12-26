@@ -297,87 +297,143 @@ body{background:var(--bg);color:var(--cream);font-family:var(--fb);direction:rtl
 
 <script>
 // ══════════════════════════════════════════════════════════════════
-//  REAL DATA — Week Dec 28, 2026 – Jan 01, 2027 (New Year week)
+//  REAL DATA — Week Jan 04 – Jan 08, 2027
 //  Times below are US Eastern (ET) on the ET date. They are converted
 //  to Kabul time (UTC+4:30) automatically, with US daylight saving
 //  handled, and events are grouped by their Kabul date — so an Asian
 //  release on Sunday evening ET appears under Monday in Kabul.
 //  t:'—' = time not confirmed / all-day item (shown as — and not converted)
-//  Sources: eOption / Finwire / NDFX / LiteFinance weekly calendars
+//  Sources: Admiral Markets week ahead (TradingView early forecasts) /
+//           Trade Sider / Forex Fundamentals
 //  impact: H=High  M=Medium  L=Low
 //  actual: null = not yet released   string = official released value
 // ══════════════════════════════════════════════════════════════════
 const EVS = [
 
-  // ── دوشنبه ۲۸ دسمبر (کابل) ───────────────────────────────
-  { d:'2026-12-28', t:'—', c:'GBP', i:'L',
-    en:'Boxing Day (observed): UK, Canada & Australia markets closed',
-    fa:'تعطیلی Boxing Day: بازارهای بریتانیا، کانادا و استرالیا تعطیل',
-    prev:'—', fore:'—', actual:null },
+  // ── دوشنبه ۴ جنوری (کابل) ────────────────────────────────
+  { d:'2027-01-04', t:'04:00', c:'EUR', i:'M',
+    en:'Eurozone & Germany Manufacturing PMI Final (Dec)',
+    fa:'شاخص مدیران خرید بخش تولید منطقه یورو و آلمان — نهایی (دسمبر)',
+    prev:'—', fore:'52.1', actual:null },
 
-  { d:'2026-12-28', t:'08:30', c:'USD', i:'M',
-    en:'US Advance Goods Trade Balance (Nov)',
-    fa:'تراز تجاری کالایی آمریکا — اولیه (نوامبر)',
-    prev:'-150.3B', fore:'-145.7B', actual:null },
+  { d:'2027-01-04', t:'04:30', c:'EUR', i:'M',
+    en:'Eurozone Sentix Investor Confidence (Jan)',
+    fa:'شاخص اعتماد سرمایه‌گذاران Sentix منطقه یورو (جنوری)',
+    prev:'0.7', fore:'1.0', actual:null },
 
-  // ── سه‌شنبه ۲۹ دسمبر (کابل) ──────────────────────────────
-  { d:'2026-12-28', t:'18:50', c:'JPY', i:'M',
-    en:'Japan Industrial Production (M/M) & Retail Sales (Y/Y), Nov',
-    fa:'تولیدات صنعتی (ماهانه) و فروش خرده‌فروشی (سالانه) ژاپن (نوامبر)',
-    prev:'-1.4% / 3.6%', fore:'1.3% / 2.7%', actual:null },
+  { d:'2027-01-04', t:'10:00', c:'USD', i:'M',
+    en:'US Construction Spending (M/M, Nov)',
+    fa:'مخارج ساخت‌وساز آمریکا — ماهانه (نوامبر)',
+    prev:'1.7%', fore:'0.5%', actual:null },
 
-  { d:'2026-12-28', t:'18:50', c:'JPY', i:'M',
-    en:'BoJ Summary of Opinions (Dec meeting)',
-    fa:'خلاصه دیدگاه‌های نشست دسمبر بانک مرکزی ژاپن',
-    prev:'—', fore:'—', actual:null },
+  // ── سه‌شنبه ۵ جنوری (کابل) ───────────────────────────────
+  { d:'2027-01-05', t:'02:45', c:'EUR', i:'M',
+    en:'France HICP Flash (Y/Y, Dec)',
+    fa:'شاخص هماهنگ قیمت مصرف‌کننده فرانسه — اولیه — سالانه (دسمبر)',
+    prev:'3.1%', fore:'3.2%', actual:null },
 
-  { d:'2026-12-29', t:'09:00', c:'USD', i:'M',
-    en:'S&P Case-Shiller 20-City Home Prices (Y/Y, Oct)',
-    fa:'شاخص قیمت مسکن ۲۰ شهر کیس-شیلر آمریکا — سالانه (اکتوبر)',
-    prev:'—', fore:'2.4%', actual:null },
+  { d:'2027-01-05', t:'03:55', c:'EUR', i:'M',
+    en:'Germany Unemployment Rate (Dec)',
+    fa:'نرخ بیکاری آلمان (دسمبر)',
+    prev:'6.4%', fore:'6.4%', actual:null },
 
-  // ── چهارشنبه ۳۰ دسمبر (کابل) ─────────────────────────────
-  { d:'2026-12-30', t:'09:45', c:'USD', i:'M',
-    en:'Chicago PMI (Dec)',
-    fa:'شاخص مدیران خرید شیکاگو (دسمبر)',
-    prev:'57.4', fore:'56.1', actual:null },
+  { d:'2027-01-05', t:'08:00', c:'EUR', i:'M',
+    en:'Germany HICP Preliminary (Y/Y, Dec)',
+    fa:'شاخص هماهنگ قیمت مصرف‌کننده آلمان — اولیه — سالانه (دسمبر)',
+    prev:'2.7%', fore:'2.9%', actual:null },
 
-  { d:'2026-12-30', t:'10:30', c:'USD', i:'M',
+  { d:'2027-01-05', t:'10:00', c:'USD', i:'H',
+    en:'ISM Manufacturing PMI (Dec)',
+    fa:'شاخص مدیران خرید بخش تولید ISM آمریکا (دسمبر)',
+    prev:'55.4', fore:'55.0', actual:null },
+
+  { d:'2027-01-05', t:'10:00', c:'USD', i:'H',
+    en:'JOLTS Job Openings (Nov)',
+    fa:'فرصت‌های شغلی JOLTS آمریکا (نوامبر)',
+    prev:'7.74M', fore:'7.75M', actual:null },
+
+  // ── چهارشنبه ۶ جنوری (کابل) ──────────────────────────────
+  { d:'2027-01-06', t:'05:00', c:'EUR', i:'H',
+    en:'Eurozone CPI Flash — Headline & Core (Y/Y, Dec)',
+    fa:'شاخص قیمت مصرف‌کننده منطقه یورو — اولیه — کل و هسته‌ای (دسمبر)',
+    prev:'3.7% / 2.4%', fore:'3.7% / 2.4%', actual:null },
+
+  { d:'2027-01-06', t:'08:15', c:'USD', i:'H',
+    en:'ADP Non-Farm Employment Change (Dec)',
+    fa:'تغییر اشتغال بخش خصوصی ADP آمریکا (دسمبر)',
+    prev:'76K', fore:'40K', actual:null },
+
+  { d:'2027-01-06', t:'10:30', c:'USD', i:'M',
     en:'EIA Crude Oil Inventories (weekly)',
     fa:'ذخایر نفت خام EIA — هفتگی',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-12-30', t:'14:00', c:'USD', i:'H',
-    en:'FOMC Meeting Minutes (Dec 8–9) ← Key event of the week',
-    fa:'صورت‌جلسه نشست ۸ و ۹ دسمبر فدرال رزرو ← مهم‌ترین رویداد هفته',
-    prev:'—', fore:'—', actual:null },
+  // ── پنجشنبه ۷ جنوری (کابل) ───────────────────────────────
+  { d:'2027-01-07', t:'02:00', c:'EUR', i:'M',
+    en:'Germany Retail Sales (M/M, Nov)',
+    fa:'فروش خرده‌فروشی آلمان — ماهانه (نوامبر)',
+    prev:'0.5%', fore:'0.4%', actual:null },
 
-  // ── پنجشنبه ۳۱ دسمبر (کابل) — شب سال نو ─────────────────
-  { d:'2026-12-30', t:'20:30', c:'CNY', i:'M',
-    en:'China NBS Manufacturing & Non-Manufacturing PMI (Dec)',
-    fa:'شاخص مدیران خرید تولیدی و غیرتولیدی رسمی چین (دسمبر)',
-    prev:'49.4 / 49.7', fore:'49.3 / 49.7', actual:null },
+  { d:'2027-01-07', t:'08:30', c:'USD', i:'M',
+    en:'US Trade Balance (Nov)',
+    fa:'تراز تجاری آمریکا (نوامبر)',
+    prev:'-120.3B', fore:'-118.4B', actual:null },
 
-  { d:'2026-12-31', t:'08:30', c:'USD', i:'H',
+  { d:'2027-01-07', t:'08:30', c:'USD', i:'H',
     en:'Initial Jobless Claims (weekly)',
     fa:'درخواست‌های اولیه بیکاری آمریکا — هفتگی',
-    prev:'181K', fore:'185K', actual:null },
+    prev:'—', fore:'—', actual:null },
 
-  { d:'2026-12-31', t:'10:30', c:'USD', i:'M',
+  { d:'2027-01-07', t:'10:00', c:'USD', i:'H',
+    en:'ISM Services PMI (Dec)',
+    fa:'شاخص مدیران خرید بخش خدمات ISM آمریکا (دسمبر)',
+    prev:'55.8', fore:'55.3', actual:null },
+
+  { d:'2027-01-07', t:'10:00', c:'USD', i:'M',
+    en:'US Factory Orders (M/M, Nov)',
+    fa:'سفارشات کارخانه‌ای آمریکا — ماهانه (نوامبر)',
+    prev:'1.0%', fore:'-0.5%', actual:null },
+
+  { d:'2027-01-07', t:'10:30', c:'USD', i:'M',
     en:'Natural Gas Storage (weekly)',
     fa:'ذخایر گاز طبیعی آمریکا — هفتگی',
     prev:'—', fore:'—', actual:null },
 
-  { d:'2026-12-31', t:'—', c:'EUR', i:'L',
-    en:'New Year\'s Eve: some European & Asian markets close early; thin liquidity',
-    fa:'شب سال نو: برخی بازارهای اروپایی و آسیایی زودتر بسته می‌شوند؛ نقدینگی پایین',
-    prev:'—', fore:'—', actual:null },
+  // ── جمعه ۸ جنوری (کابل) ──────────────────────────────────
+  { d:'2027-01-08', t:'02:00', c:'EUR', i:'M',
+    en:'Germany Factory Orders (M/M, Nov)',
+    fa:'سفارشات کارخانه‌ای آلمان — ماهانه (نوامبر)',
+    prev:'-3.1%', fore:'2.0%', actual:null },
 
-  // ── جمعه ۱ جنوری ۲۰۲۷ (کابل) — سال نو ───────────────────
-  { d:'2027-01-01', t:'—', c:'USD', i:'L',
-    en:'New Year\'s Day — global markets closed; forex reopens Sunday night (Jan 3)',
-    fa:'روز سال نو — بازارهای جهانی تعطیل؛ بازار فارکس شب یکشنبه (۳ جنوری) باز می‌شود',
-    prev:'—', fore:'—', actual:null },
+  { d:'2027-01-08', t:'05:00', c:'EUR', i:'M',
+    en:'Eurozone Retail Sales (M/M, Nov)',
+    fa:'فروش خرده‌فروشی منطقه یورو — ماهانه (نوامبر)',
+    prev:'0.4%', fore:'0.2%', actual:null },
+
+  { d:'2027-01-08', t:'08:30', c:'USD', i:'H',
+    en:'US Non-Farm Payrolls (Dec) ← Key event of the week',
+    fa:'تغییر اشتغال بخش غیرکشاورزی آمریکا (دسمبر) ← مهم‌ترین رویداد هفته',
+    prev:'-6K', fore:'70K', actual:null },
+
+  { d:'2027-01-08', t:'08:30', c:'USD', i:'H',
+    en:'US Unemployment Rate (Dec)',
+    fa:'نرخ بیکاری آمریکا (دسمبر)',
+    prev:'4.0%', fore:'4.1%', actual:null },
+
+  { d:'2027-01-08', t:'08:30', c:'USD', i:'H',
+    en:'US Average Hourly Earnings (Y/Y, Dec)',
+    fa:'میانگین دستمزد ساعتی آمریکا — سالانه (دسمبر)',
+    prev:'3.0%', fore:'3.1%', actual:null },
+
+  { d:'2027-01-08', t:'08:30', c:'CAD', i:'H',
+    en:'Canada Employment Change (Dec)',
+    fa:'تغییر اشتغال کانادا (دسمبر)',
+    prev:'+24K', fore:'—', actual:null },
+
+  { d:'2027-01-08', t:'10:00', c:'USD', i:'M',
+    en:'Michigan Consumer Sentiment Prelim (Jan)',
+    fa:'شاخص احساسات مصرف‌کننده میشیگان — اولیه (جنوری)',
+    prev:'55.7', fore:'55.8', actual:null },
 
 ];
 
